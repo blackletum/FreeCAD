@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
+
 #include "XMLParser.h"
 
 #include <iostream>
@@ -236,7 +238,7 @@ std::unique_ptr<XMLElement> ParseXMLFile(const fs::path& path)
 #endif
 
         XercesDOMParser parser;
-        parser.setDisableDefaultEntityResolution(true);
+        XMLTools::disableEntities(parser);
         DOMTreeErrorReporter errReporter {};
         parser.setErrorHandler(&errReporter);
         parser.parse(inputSource);
