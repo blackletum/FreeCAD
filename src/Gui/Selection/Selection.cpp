@@ -534,6 +534,11 @@ std::vector<SelectionObject> SelectionSingleton::getObjectList(
             if (subelement && *subelement) {
                 temp.back().SubNames.emplace_back(subelement);
                 temp.back().SelPoses.emplace_back(sel.x, sel.y, sel.z);
+                auto linkCandidates = Base::Tools::splitSubName(sel.SubName);
+                if (sel.pObject && sel.pObject->getNameInDocument()) {
+                    linkCandidates.emplace_back(sel.pObject->getNameInDocument());
+                }
+                temp.back().evaluateLinkParent(linkCandidates);
                 if (resolve != ResolveMode::NoResolve) {
                     temp.back()._SubNameSet.insert(subelement);
                 }
@@ -979,9 +984,9 @@ int SelectionSingleton::setPreselect(
             }
             msg.append(QStringLiteral(" %1.%2.%3 ")
                            .arg(
-                               QString::fromLatin1(pDocName),
-                               QString::fromLatin1(pObjectName),
-                               QString::fromLatin1(pSubName)
+                               QString::fromUtf8(pDocName),
+                               QString::fromUtf8(pObjectName),
+                               QString::fromUtf8(pSubName)
                            ));
 
             if (getMainWindow()) {
